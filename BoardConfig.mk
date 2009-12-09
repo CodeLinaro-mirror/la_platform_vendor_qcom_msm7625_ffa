@@ -40,6 +40,8 @@ TARGET_NO_BOOTLOADER := true
 TARGET_NO_KERNEL := false
 TARGET_NO_RADIOIMAGE := true
 
+TARGET_HAVE_TSLIB := true
+
 TARGET_BOOTLOADER_LIBS := \
 	libboot_board_ffa \
 	libboot_arch_msm7k \
