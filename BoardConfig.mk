@@ -50,4 +50,6 @@ TARGET_BOOTLOADER_LIBS := \
 TARGET_BOOTLOADER_LINK_SCRIPT := \
 	vendor/qcom/$(TARGET_PRODUCT)/boot/boot.ld
 
+TARGET_BOOTLOADER_BOARD_NAME := 7x25
+
 BOARD_KERNEL_CMDLINE := mem=216M console=ttyMSM2,115200n8 androidboot.hardware=qcom
