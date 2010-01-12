@@ -3,7 +3,7 @@ PRODUCT_PACKAGES := \
     VoiceDialer \
     SdkSetup
 
-$(call inherit-product, build/target/product/generic_with_google.mk)
+$(call inherit-product, build/target/product/generic.mk)
 
 #Enabling Ring Tones
 include frameworks/base/data/sounds/OriginalAudio.mk

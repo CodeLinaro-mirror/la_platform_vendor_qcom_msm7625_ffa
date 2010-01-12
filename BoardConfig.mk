@@ -21,13 +21,13 @@
 
 ifeq ($(QC_PROP),true)
     BOARD_USES_QCOM_HARDWARE := true
-    BOARD_USES_QCOM_7x_CHIPSET := true
     BOARD_USE_QCOM_TESTONLY := true
 
     ifneq ($(BUILD_TINY_ANDROID), true)
-    BOARD_GPS_LIBRARIES := libloc_api
+    BOARD_GPS_LIBRARIES := libloc
     BOARD_CAMERA_LIBRARIES := libcamera
     BOARD_HAVE_BLUETOOTH := true
+    BOARD_WPA_SUPPLICANT_DRIVER := WEXT
     endif   # !BUILD_TINY_ANDROID
 
 else
@@ -36,20 +36,15 @@ else
 
 endif # QC_PROP
 
-TARGET_NO_BOOTLOADER := true
+TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
 TARGET_NO_RADIOIMAGE := true
 
-TARGET_HAVE_TSLIB := true
+TARGET_CPU_ABI := armeabi
+TARGET_BOARD_PLATFORM := msm7k
 
-TARGET_BOOTLOADER_LIBS := \
-	libboot_board_ffa \
-	libboot_arch_msm7k \
-	libboot_arch_armv6
+BOARD_KERNEL_BASE    := 0x00200000
+BOARD_NAND_PAGE_SIZE := 2048
 
-TARGET_BOOTLOADER_LINK_SCRIPT := \
-	vendor/qcom/$(TARGET_PRODUCT)/boot/boot.ld
-
-TARGET_BOOTLOADER_BOARD_NAME := 7x25
-
-BOARD_KERNEL_CMDLINE := mem=216M console=ttyMSM2,115200n8 androidboot.hardware=qcom
+BOARD_KERNEL_CMDLINE := mem=216M console=ttyDCC0 androidboot.hardware=qcom
+BOARD_EGL_CFG := vendor/qcom/$(TARGET_PRODUCT)/egl.cfg
